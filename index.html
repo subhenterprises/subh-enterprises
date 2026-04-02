@@ -1,0 +1,1753 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"> 
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subh Enterprises – Complete Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{font-family:Arial;margin:0;background:#f2f2f2}
+header{background:#0b4f6c;color:#fff;text-align:center;padding:25px}
+section{background:#fff;margin:12px;padding:25px;border-radius:6px}
+h2{color:#0b4f6c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
+.tile{background:#f7f9fb;border:1px solid #ccc;border-radius:6px;padding:15px;text-align:center;font-weight:bold;cursor:pointer}
+.map iframe{width:100%;height:300px;border:0}
+.fixed{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:10px}
+.call,.wapp{color:#fff;text-decoration:none;padding:12px;border-radius:6px;font-weight:bold;text-align:center}
+.call{background:#28a745}
+.wapp{background:#25D366}
+.contact-btn {
+  background: #8b0000;
+  color: #fff;
+  padding: 12px 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 5px;
+}
+
+.popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background: #fff;
+  padding: 20px;
+  width: 300px;
+  border-radius: 6px;
+  position: relative;
+}
+
+.popup-box h3 {
+  margin-bottom: 15px;
+}
+
+.popup-box input,
+.popup-box textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.popup-box button {
+  width: 100%;
+  background: #25D366;
+  color: #fff;
+  padding: 10px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.sticky-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: #fff;
+  padding: 10px 20px;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.company-name {
+  font-size: 25px;
+  color: #000;
+}
+
+.company-location {
+  display: block;
+  font-size: 16px;
+  color: #555;
+}
+
+.topbar-right {
+  display: flex;
+  gap: 15px;
+}
+
+.top-call {
+  background: #000;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.top-email {
+  background: #1f3c88;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.top-call:hover,
+.top-email:hover {
+  opacity: 0.85;
+}
+@media(max-width:768px){
+  .company-location{
+    display:none;
+  }
+
+  .company-name{
+    font-size:25px;
+  }
+
+  .top-call,
+  .top-whatsapp{
+    font-size:16px;
+    padding:12px 20px;
+  }
+}
+/* FORCE WhatsApp button style */
+.top-whatsapp {
+  background-color: #25D366 !important;
+  color: #ffffff !important;
+  padding: 8px 16px !important;
+  border-radius: 20px !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-weight: 500;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.top-whatsapp:hover {
+  opacity: 0.9;
+}
+
+/* HEADER FIX */
+.top-header{
+    background:#ffffff;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    position:sticky;
+    top:0;
+    z-index:999;
+}
+
+.logo-name{
+    font-size:18px;
+    line-height:1.2;
+    color:#000;
+}
+
+.top-actions{
+    display:flex;
+    gap:8px;
+}
+
+.call-btn{
+    background:#000;
+    color:#fff;
+    padding:8px 12px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.wa-btn{
+    background:#25D366;
+    color:#fff;
+    padding:8px 12px;
+    border-radius:12px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:480px){
+
+.logo-name{
+    font-size:16px;
+}
+
+.call-btn,.wa-btn{
+    padding:7px 10px;
+    font-size:13px;
+}
+
+}
+
+<style>
+
+/* your existing CSS above */
+
+/* ===== PASTE BELOW THIS LINE ===== */
+
+
+.hero{
+    width:100%;
+    height:200px;
+    background:linear-gradient(135deg,#7b6cff,#1f3c88);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    margin-bottom:50px;
+}
+
+.hero-logo{
+    width:100%;
+    display:flex;
+    justify-content:center;
+}
+
+.hero-logo img{
+    width:55vw;          /* auto scale with screen */
+    max-width:460px;     /* max size on laptop */
+    min-width:320px;     /* minimum size */
+    height:auto;
+    border-radius:50%;
+}
+
+@media(max-width:480px){
+
+.hero{
+    height:210px;
+}
+
+.hero-logo img{
+    width:80vw;
+    min-width:100px;
+}
+
+}
+
+.hero{
+    background:linear-gradient(135deg,#7b6cff,#9f8cff) !important;
+}
+
+.logo-name{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.header-logo{
+    width:3.2vw;        /* auto scale with screen */
+    min-width:42px;     /* minimum size mobile */
+    max-width:70px;     /* maximum size laptop */
+    height:auto;
+    aspect-ratio:1/1;
+    border-radius:50%;
+}
+
+.company-text b{
+    font-size:16px;
+}
+
+.address{
+    font-size:12px;
+    color:#555;
+}
+
+@media(max-width:480px){
+
+.header-logo{
+    width:240px;
+}
+
+}
+.company-text b{
+    font-size:25px;
+}
+
+.address{
+    font-size:15px;
+}
+
+}
+
+/* FORCE HEADER LOGO SIZE */
+.top-header .header-logo{
+    width:65px !important;
+    height:65px !important;
+    min-width:65px !important;
+    max-width:65px !important;
+    object-fit:cover;
+    border-radius:50%;
+}
+/* ===== END ===== */
+
+</style>
+</head>
+</style>
+</head>
+<body>
+
+<header class="top-header">
+
+  <div class="logo-name">
+
+    <img src="https://lh3.googleusercontent.com/a-/ALV-UjXFP72w5kf8e_g5nAPLr1dX5zA9JkFsGy2mafCBEmDfyrjsKRuq" class="header-logo">
+
+    <div class="company-text">
+        <b>SUBH ENTERPRISES</b>
+        <div class="address">Raja market, Exhibition road, Patna, Bihar</div>
+    </div>
+
+</div>
+
+  <div class="top-actions">
+    <a href="tel:+917209739069" class="call-btn">📞 Call</a>
+    <a href="https://wa.me/917209739069" class="wa-btn">💬 WhatsApp</a>
+  </div>
+
+</header>
+
+<section class="hero">
+
+   <div class="hero-logo">
+      <img src="https://lh3.googleusercontent.com/a-/ALV-UjXFP72w5kf8e_g5nAPLr1dX5zA9JkFsGy2mafCBEmDfyrjsKRuq" alt="Subh Enterprises">
+   </div>
+
+</section>
+
+<section>
+<h2>About Us</h2> 
+
+
+
+
+ <div style="max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6;">
+    
+    <!-- MAIN TITLE -->
+    <div style="text-align: center; margin-bottom: 50px; padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 20px; color: white; box-shadow: 0 10px 30px rgba(102,126,234,0.3);">
+        <h1 style="font-size: 2.8em; margin: 0; font-weight: bold; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+            Subh Enterprises
+        </h1>
+        <p style="font-size: 1.3em; margin: 10px 0 0 0; opacity: 0.95;">
+            Your Trusted Partner in Plumbing & Submersible Solutions Since 2007
+        </p>
+    </div>
+
+    <!-- PARAGRAPH 1 -->
+    <div style="background: #f8f9fa; padding: 35px; border-radius: 15px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #3498db;">
+        <p style="font-size: 22px; line-height: 1.8; margin: 0; color: #2c3e50;">
+            Nestled in the heart of <strong>Raja Market, Patna</strong>, Subh Enterprises has grown into a cornerstone of the plumbing, sanitary ware, and submersible accessories industry over the past 18 years. Founded in 2007 as a modest wholesale trading firm, we've evolved into a reliable name synonymous with unwavering quality, competitive pricing, and enduring partnerships.
+        </p>
+        <p style="font-size: 22px; line-height: 1.8; margin: 20px 0 0 0; color: #495057; font-style: italic;">
+            Our journey reflects deep commitment to serving Bihar and Uttar Pradesh's dynamic construction and plumbing sectors.
+        </p>
+    </div>
+
+    <!-- PRODUCTS SECTION - Eye-catching grid -->
+    <div style="margin-bottom: 40px;">
+        <h2 style="font-size: 2.2em; text-align: center; color: #2c3e50; margin-bottom: 30px; font-weight: bold;">
+            🛠️ Our Premium Product Range
+        </h2>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+            <!-- Sanitary Ware -->
+            <div style="background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); padding: 30px; border-radius: 15px; border-left: 6px solid #2196f3;">
+                <h3 style="font-size: 1.6em; color: #1976d2; margin-bottom: 15px;">🛁 Sanitary Ware</h3>
+                <p style="font-size: 20px; line-height: 1.6; margin: 0;">Flushing cistern, Seat covers, Sinks, and Pipe joints from leading brands.</p>
+            </div>
+            
+            <!-- Taps -->
+            <div style="background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%); padding: 30px; border-radius: 15px; border-left: 6px solid #9c27b0;">
+                <h3 style="font-size: 1.6em; color: #7b1fa2; margin-bottom: 15px;">🚰 Taps & Fittings</h3>
+                <p style="font-size: 20px; line-height: 1.6; margin: 0;">High-quality PVC & metal taps, bib cocks, stop cocks, angle valves.</p>
+            </div>
+            
+            <!-- Accessories -->
+            <div style="background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%); padding: 30px; border-radius: 15px; border-left: 6px solid #4caf50;">
+                <h3 style="font-size: 1.6em; color: #388e3c; margin-bottom: 15px;">🪞 Bathroom Accessories</h3>
+                <p style="font-size: 20px; line-height: 1.6; margin: 0;">Towel racks, soap dishes, mirrors, shower kits, grab bars.</p>
+            </div>
+            
+            <!-- Submersible -->
+            <div style="background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%); padding: 30px; border-radius: 15px; border-left: 6px solid #ff9800;">
+                <h3 style="font-size: 1.6em; color: #f57c00; margin-bottom: 15px;">⚡ Submersible Solutions</h3>
+                <p style="font-size: 20px; line-height: 1.6; margin: 0;">Column pipes adaptors, safety wires, cables, EPCOS capacitors, pump parts.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PARAGRAPH 2 -->
+    <div style="background: #fff5f5; padding: 35px; border-radius: 15px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #e74c3c;">
+        <p style="font-size: 22px; line-height: 1.8; margin: 0; color: #2c3e50;">
+            What sets us apart is our <strong>rigorous quality control</strong>—every product undergoes thorough checks to meet industry standards, backed by bulk availability for quick turnaround times. We source directly from trusted manufacturers, passing on wholesale savings without compromising reliability.
+        </p>
+    </div>
+
+    <!-- PARAGRAPH 3 -->
+    <div style="background: #f0f8f0; padding: 35px; border-radius: 15px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.08); border-left: 5px solid #27ae60;">
+        <p style="font-size: 22px; line-height: 1.8; margin: 0; color: #2c3e50;">
+            At Subh Enterprises, <strong>professionalism drives everything</strong>. We emphasize transparent dealings, clear pricing, detailed specifications, and customized order support. Our timely deliveries (24-48 hours across Patna) keep your projects on track.
+        </p>
+    </div>
+
+    <!-- FUTURE VISION -->
+    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 35px; border-radius: 15px; margin-bottom: 40px; color: white; text-align: center;">
+        <h3 style="font-size: 1.8em; margin-bottom: 20px; font-weight: bold;">
+            🌟 Looking Ahead
+        </h3>
+        <p style="font-size: 22px; line-height: 1.8; margin: 0; opacity: 0.95;">
+            Expanding with eco-friendly options, digital order tracking, and serving more partners across Eastern India.
+        </p>
+    </div>
+
+    <!-- CALL TO ACTION -->
+    <div style="text-align: center; padding: 40px 30px; background: linear-gradient(135deg, #e74c3c, #c0392b); border-radius: 20px; color: white; box-shadow: 0 10px 30px rgba(231,76,60,0.4);">
+        <h2 style="font-size: 2.2em; margin-bottom: 20px; font-weight: bold;">
+            Ready to Partner?
+        </h2>
+        <p style="font-size: 22px; line-height: 1.7; margin-bottom: 25px;">
+            Contact us today at <strong>Raja Market, Patna</strong>
+        </p>
+         </div>
+    </div>
+
+
+</section>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subh Enterprises - About Business</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Arial', sans-serif; 
+            background: #f8f9fa; 
+            padding: 20px; 
+        }
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .about-header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+            padding: 0;
+        }
+        .about-card {
+            background: #f8f9fa;
+            padding: 30px 25px;
+            border-right: 1px solid #e9ecef;
+            position: relative;
+        }
+        .about-card:last-child { border-right: none; }
+        .about-card h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        .about-card p {
+            color: #495057;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+        .bullet-point {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .bullet-point::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        /* HIDDEN DETAILS MODAL */
+        .details-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            animation: fadeIn 0.3s;
+        }
+        .modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            border-radius: 15px;
+            overflow-y: auto;
+            animation: slideIn 0.3s;
+        }
+        .modal-header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+        .modal-body {
+            padding: 25px;
+        }
+        .close-btn {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+        }
+        .read-more {
+            color: #3498db;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 14px;
+            margin-top: 15px;
+            display: inline-block;
+            transition: color 0.3s;
+        }
+        .read-more:hover { color: #2980b9; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translate(-50%, -60%); } to { transform: translate(-50%, -50%); } }
+        
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .about-card { border-right: none; border-bottom: 1px solid #e9ecef; }
+            .about-card:last-child { border-bottom: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="about-container">
+        <!-- Header -->
+        <div class="about-header">
+            <h1 style="font-size: 28px; margin-bottom: 10px;">About Business</h1>
+            <p style="font-size: 16px; opacity: 0.9;">Subh Enterprises - GSTIN: 10BCSPK7652M1Z4 | Call: 7209739069</p>
+        </div>
+
+        <!-- 3-Column Grid -->
+        <div class="about-grid">
+            <div class="about-card">
+                <h3 style="color: #e74c3c;">📋 About Business</h3>
+                <div class="bullet-point">Trader, Wholesaler/Distributor</div>
+                <h3 style="color: #f39c12; margin-top: 20px;">🏢 Annual Turnover</h3>
+                <p style="font-size: 13px; margin-top: 5px;">₹5 - 20Lakh</p>
+            </div>
+
+            <div class="about-card">
+                <h3 style="color: #27ae60;">🆔 GST Registration Date</h3>
+                <p style="font-size: 13px; margin-top: 5px;">01-07-2017</p>
+                <h3 style="color: #9b59b6; margin-top: 20px;">🅿️ GST No.</h3>
+                <p style="font-size: 13px; margin-top: 5px;">10BCSPK7652M1Z4</p>
+            </div>
+
+            <div class="about-card">
+                <h3 style="color: #3498db;">⚖️ Legal Status</h3>
+                <p style="font-size: 13px; margin-top: 5px;">Proprietorship Firm</p>
+                <h3 style="color: #e67e22; margin-top: 20px;">📄 Nature of Business</h3>
+                <p style="font-size: 13px; margin-top: 5px;">Wholesaler/Distributor</p>
+            </div>
+        </div>
+
+        <!-- Summary + Read More -->
+        <div style="background: #fff3cd; padding: 25px; border-top: 1px solid #e9ecef;">
+            <p style="font-size: 15px; color: #856404; line-height: 1.6; text-align: justify; margin-bottom: 10px;">
+                Subh Enterprises is a wholesaler/distributor of extensive array of PVC Bib Cock, Body Pump, all imported items like MS Angle Valve, Extensions, Tap Connection Pipe...
+            </p>
+            <span class="read-more" onclick="openModal()">🔓 Read More</span>
+        </div>
+    </div>
+
+    <!-- HIDDEN DETAILS MODAL (Opens on Click) -->
+    <div id="detailsModal" class="details-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="close-btn" onclick="closeModal()">&times;</span>
+                <h2 style="margin: 0;">Basic Information</h2>
+            </div>
+            <div class="modal-body">
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; color: #2c3e50;">Nature of Business</div>
+                    <div>Trader, Wholesaler/Distributor</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; color: #2c3e50;">Registered Address</div>
+                    <div>Ground 0', Raja Market, Exhibition Road,Patna, Bihar, India</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 20px;">
+                    <div style="font-weight: bold; color: #2c3e50;">Legal Status of Firm</div>
+                    <div>01-07-2017</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+                    <div style="font-weight: bold; color: #2c3e50;">GST OWNER</div>
+                    <div>Yes</div>
+                </div>
+                
+                <h3 style="color: #2c3e50; margin: 25px 0 15px 0; padding-bottom: 10px; border-bottom: 2px solid #e9ecef;">Statutory Profile</h3>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-bottom: 15px;">
+                    <div style="font-weight: bold; color: #2c3e50;">Bank Of</div>
+                    <div>PUNJAB NATIONAL BANK</div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 20px;">
+                    <div style="font-weight: bold; color: #2c3e50;">GST No.</div>
+                    <div>10BCSPK7652M1Z4</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            document.getElementById('detailsModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('detailsModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('detailsModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+<section>
+  <h2>Product Series</h2>
+  <div class="grid">
+      <!-- YKB TILE -->
+<div class="tile" onclick="openPopup('ykb')">
+  <img src="https://lh3.googleusercontent.com/bI36dwYiWiKWyJ-oOSLeQzY1zuuKBgJT0obsXm1Ug45BLfUSHAhNiHIMidrrFhAWtH0JZkh2O651FwUlNw=s265-w265-h265" alt="YKB Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ff0000/ffffff?text=YKB'">
+  <span>YKB Series</span>
+</div>
+
+<!-- MOSCO TILE -->
+<div class="tile" onclick="openPopup('mosco')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipM6hWxfffqTHu1jP9A4yUjuaNrWflS1OALvWAk5=s1360-w1360-h1020-rw"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/28a745/ffffff?text=MOSCO'">
+  <span>MOSCO Series</span>
+</div>
+
+<!-- NAL TILE -->
+<div class="tile" onclick="openPopup('nal')">
+  <img src="https://lh3.googleusercontent.com/Wz_pxPtrU01IiGS6D2kEXJgoevaWPA9puMpYdiYP3lmoi9zw83Q7P0DXKkPkXw828DQNmMSn515sxq1ueA=s265-w265-h265" alt="NAL Series"style="width: 160px; height: auto;" onerror="this.src='https://lh3.googleusercontent.com/Wz_pxPtrU01IiGS6D2kEXJgoevaWPA9puMpYdiYP3lmoi9zw83Q7P0DXKkPkXw828DQNmMSn515sxq1ueA=s265-w265-h265https://via.placeholder.com/120x120/007bff/ffffff?text=NAL'">
+  <span>NAL Series</span>
+</div>
+
+<!-- PIPE JOINT TILE -->
+<div class="tile" onclick="openPopup('pipe')">
+  <img src="https://lh3.googleusercontent.com/yLCBeBNmaRTwPNFBxPEFZxv3oiYQvYFL_Qj42nF9uSWFiDadVoIJhNWn0Sza6CP04eYtK-JaS8TA-IiNkQ=s265-w265-h265" alt="Pipe Joint Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/17a2b8/ffffff?text=Pipe+Joint'">
+  <span>Pipe Joint Series</span>
+</div>
+
+<!-- CHECK VALVE TILE -->
+<div class="tile" onclick="openPopup('checkvalve')">
+  <img src="https://lh3.googleusercontent.com/_Q-dbyLANJIiGGT1kw636KibEBTtcG-mWyVifA-m_FPlxVaWnON0P3EpJMoyid9flM-IADnvjPQ4JF_atQ=s265-w265-h265" alt="Check Valve Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Check+Valve'">
+  <span>Check Valve Series</span>
+</div>
+
+<!-- JALI TILE -->
+<div class="tile" onclick="openPopup('jalis')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipOxYaSabL22kOC6h7UJxksh3v3as1KE0YjyxXmy=s1360-w1360-h1020-rw" alt="Jali Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/6f42c1/ffffff?text=Jali'">
+  <span>Jali Series</span>
+</div>
+
+<!-- SHOWER TILE -->
+<div class="tile" onclick="openPopup('shower')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipOEJAMw7U22fWKbzFRGLkC1JKYNdfbXGL-BSeox=s1360-w1360-h1020-rw" alt="Shower Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/20c997/ffffff?text=Shower'">
+  <span>Shower Series</span>
+</div>
+
+<div class="tile" onclick="openPopup('arm')"> <img src="https://lh3.googleusercontent.com/p/AF1QipPygaT1eK8-gj2dd52UJumXsD1a9IXpv9DPSMsa=s1360-w1360-h1020-rw" alt="Shower Arm Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Shower+Arm'"> <span>Shower Arm Series</span> </div>
+
+<!-- TAPES & STARTERS TILE -->
+<div class="tile" onclick="openPopup('tapes')">
+  <img src="https://lh3.googleusercontent.com/Nl_lVSRGWm_qa-bUsPTQQtvpckeeX40yiIIFiepiSJ9090J51nVvoPpO3P_YppE1DcBqjLTdveLmXAx14Q=s265-w265-h265" alt="Tapes & Starters"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ff6b35/ffffff?text=Tapes'">
+  <span>Tapes & Starters</span>
+</div>
+
+<!-- BATHROOM ACCESSORIES TILE -->
+<div class="tile" onclick="openPopup('bathroom')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipPhpxUcBht4mqxZQsIUQkKm-zL9Ipg6RuvV0cEo=s1360-w1360-h1020-rw" alt="Bathroom Accessories"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/dc3545/ffffff?text=Bathroom'">
+  <span>Bathroom Accessories</span>
+</div>
+
+<!-- TEFLON TAPE TILE -->
+<div class="tile" onclick="openPopup('teflon')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipOqBLKzX53Xga1fe1yWxE_ycHO2-xWpYH5ZUgBs=s1360-w1360-h1020-rw" alt="Teflon Tape Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/fd7e14/000?text=Teflon'">
+  <span>Teflon Tape Series</span>
+</div>
+
+<!-- CP FLANGE TILE -->
+<div class="tile" onclick="openPopup('cpflange')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipMs4NBAK5GbVHoTgxBO0vNserRz6QyZagRg1Krr=s1360-w1360-h1020-rw" alt="CP Flange Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/0dcaf0/000?text=CP+Flange'">
+  <span>CP Flange Series</span>
+</div>
+
+<div class="tile" onclick="openPopup('watertank')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipOtOxnZgwOW07-sbBN4DejIG2aPOrxtD4rfjjpl=s1360-w1360-h1020-rw" alt="Water Tank Alarm Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/198754/ffffff?text=Tank+Alarm'">
+  <span>Water Tank Alarm</span>
+</div>
+
+<!-- DISK SERIES TILE -->
+<div class="tile" onclick="openPopup('disk')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipOTT3ig4gWzsLTDc8X0ArGWdd3Tu88cA6tB77IN=s1360-w1360-h1020-rw"
+       alt="Disk Series"style="width: 160px; height: auto;"
+       onerror="this.src='https://via.placeholder.com/120x120/f8c10f/000?text=Disk'">
+  <span>Disk Series</span>
+</div>
+
+<div class="tile" onclick="openPopup('bib')">
+  <img src="https://lh3.googleusercontent.com/p/AF1QipPryAJ3gyDRkv3Fe6ILC9xVSwVC2RGmzUAFo-SO=s1360-w1360-h1020-rw"
+ alt="Bib Cock Series"  
+ onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Bib+Cock'">
+  <span>Bib Cock Series</span> </div>
+
+<div class="tile" onclick="openPopup('anglecock')"> <img src="https://lh3.googleusercontent.com/p/AF1QipOduGFBDnh97aZFQ9SChMbErWt2kpHVW38dhz1X=s1360-w1360-h1020-rw" alt="Angle Cock Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Angle+Cock'"> <span>Angle Cock Series</span> </div>
+
+<div class="tile" onclick="openPopup('cp')"> <img src="https://lh3.googleusercontent.com/NFwrGTXqIdf0OGDqFMUUqvVqWM9B_yXdXmAAs5el7IBTir5wFWimelk_hhh6SKglbi-7KrGFAYX_eahy_Q=s265-w265-h265" alt="CP Nipple Series"style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=CP+Nipple'"> <span>CP Nipple Series</span> </div>
+
+<div class="tile" onclick="openPopup('health')"> <img src="https://lh3.googleusercontent.com/2pGOW04yHxwQKE95bhUFL7sGZZ9lvnFuvh3Ljo0tm2Pfu0S9RFbW7UPYfLUlQNT47s5jA_D5X5DtwFxHEQ=s265-w265-h265" alt="Health Faucet Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Health+Faucet'"> <span>Health Faucet Series</span> </div>
+
+<div class="tile" onclick="openPopup('ballvalve')"> <img src="https://lh3.googleusercontent.com/p/AF1QipN9jeVO-qTaCXv8Jzn9th5F0Ylsr8n27NCb2oV5=s1360-w1360-h1020-rw" alt="Ball Valve Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Ball+Valve'"> <span>Ball Valve Series</span> </div>
+
+
+<div class="tile" onclick="openPopup('waterheater')"> <img src="https://www.jiomart.com/images/product/original/rvmykqqbld/myhomesworld-instant-hot-water-geyser-electric-water-faucet-for-kitchen-bathroom-sink-product-images-orvmykqqbld-p603971343-0-202308182056.jpg?im=Resize=(1000,1000)" alt="Water Heater Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Water+Heater'"> <span>Water Heater Series</span> </div> 
+
+<div class="tile" onclick="openPopup('waste')"> <img src="https://lh3.googleusercontent.com/p/AF1QipOvPsg--XS1xt99uYe9mcfTIUH7eo2Vn2H4d7RU=s1360-w1360-h1020-rw" alt="Waste and Sink Coupling Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Waste+Coupling'"> <span>Waste and Sink Coupling Series</span> </div>
+
+<div class="tile" onclick="openPopup('fasnet')"> <img src="https://lh3.googleusercontent.com/p/AF1QipOoLYoSCCktoqjRego_wOHBSLum8L_We8Eadrj4=s1360-w1360-h1020-rw" alt="Fasnet Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Fasnet'"> <span>Fasnet Series</span> </div>
+
+<div class="tile" onclick="openPopup('hoseclamp')"> <img src="https://lh3.googleusercontent.com/p/AF1QipNMMLIl0006EYI8TjOc48GfUe6aO1ngz03D2VVu=s1360-w1360-h1020-rw" alt="Hose Clamp Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Hose+Clamp'"> <span>Hose Clamp Series</span> </div>
+
+<div class="tile" onclick="openPopup('rovalve')"> <img 
+<imgsrc="https://lh3.googleusercontent.com/p/AF1QipMTUFyb8mkhxeGgs0wMZ_Odt6aWD8hYB7Rcsrm3=s1360-w1360-h1020-rw" alt="RO & Jar Fittings Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=RO+%26+Jar'"> <span>RO & Jar Fittings Series</span> </div>
+
+<div class="tile" onclick="openPopup('wastepipe')"> <img src="https://lh3.googleusercontent.com/p/AF1QipNn8qxyqR-1xByir3uq3utDEMrzsp7u5UNBJ31A=s1360-w1360-h1020-rw" alt="Waste Pipe Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Waste+Pipe'"> <span>Waste Pipe Series</span> </div>
+
+<div class="tile" onclick="openPopup('spraygun')"> <img src="https://lh3.googleusercontent.com/p/AF1QipMi9ESUtTQOYt5Qv3wF-CQ-4nk_1-a4CtrRD8jU=s1360-w1360-h1020-rw" alt="Spray Gun Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Spray+Gun'"> <span>Spray Gun Series</span> </div>
+
+<div class="tile" onclick="openPopup('pvcballvalve')"> <img src="https://lh3.googleusercontent.com/p/AF1QipMMC9Uliger3iXxx1syXJC4jtBSBTSoqa34_M_b=s1360-w1360-h1020-rw" alt="PVC Ball Valve Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=PVC+Ball+Valve'"> <span>PVC Ball Valve Series</span> </div>
+
+<div class="tile" onclick="openPopup('connectionpipe')"> <img src="https://lh3.googleusercontent.com/p/AF1QipPN5fqM11zHq8TINTT7hkE7ZfWbJA3aKPsZ6Ftx=s1360-w1360-h1020-rw" alt="Connection Pipe Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Connection+Pipe'"> <span>Connection Pipe Series</span> </div>
+
+<div class="tile" onclick="openPopup('column')"> <img src="https://lh3.googleusercontent.com/p/AF1QipNtRSelnie62-3J6Vx0dkIILWjkQMLtxnqovIUw=s1360-w1360-h1020-rw" alt="Column Pipe Adapter Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Column+Pipe+Adapter'"> <span>Column Pipe Adapter Series</span> </div>
+
+<div class="tile" onclick="openPopup('wellcover')"> <img src="https://lh3.googleusercontent.com/p/AF1QipONLgIuMZ0vaFkNLOOOz-a_RhH_M3CjFRQmtRYO=s1360-w1360-h1020-rw" alt="Well Cover Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Well+Cover'"> <span>Well Cover Series</span> </div>
+
+<div class="tile" onclick="openPopup('seftywire')"> <img src="https://lh3.googleusercontent.com/p/AF1QipNzQjEfex1fyMmE6m6Jhxp4wJCvjzxZrsJIM_3W=s1360-w1360-h1020-rw" alt="Safety Wire Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Safety+Wire'"> <span>Safety Wire Series</span> </div>
+
+<div class="tile" onclick="openPopup('cable')"> <img src="https://lh3.googleusercontent.com/p/AF1QipMaQ1QbU25ptN1ZHJfQuDhTLaYVS9gJPg89Ul-I=s1360-w1360-h1020-rw" alt="Submersible Cable Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Submersible+Cable'"> <span>Submersible Cable Series</span> </div>
+
+<div class="tile" onclick="openPopup('ciflange')"> <img src="https://lh3.googleusercontent.com/p/AF1QipMAMZxNvCAvVxv8V_Uls-bAd73EsXx1G86Nrefw=s1360-w1360-h1020-rw" alt="CI Flange Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=CI+Flange'"> <span>CI Flange Series</span> </div>
+
+<div class="tile" onclick="openPopup('tullupump')"> <img src="https://lh3.googleusercontent.com/p/AF1QipOtpa5OoOQoijTPZgHsYMm6xrVxImsW2fF5ksgT=s1360-w1360-h1020-rw" alt="Tullu Pump Flange Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Tullu+Pump+Flange'"> <span>Tullu Pump Flange Series</span> </div>
+
+
+<div class="tile" onclick="openPopup('pvcnipple')"> <img src="https://lh3.googleusercontent.com/p/AF1QipMfZ9H9Lks0IYV2eb6u4-QmixRzaWR3Ssbw8J9T=s1360-w1360-h1020-rw" alt="PVC Nipple Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=PVC+Nipple'"> <span>PVC Nipple Series</span> </div>
+
+<div class="tile" onclick="openPopup('sectionclamp')"> <img src="https://lh3.googleusercontent.com/p/AF1QipPc2R4kK6Cu21_i6G4_P5DJJDCoET3p5ynkrl1C=s1360-w1360-h1020-rw" alt="Section Clamp Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Section+Clamp'"> <span>Section Clamp Series</span> </div>
+
+<div class="tile" onclick="openPopup('epcos')"> <img src="https://lh3.googleusercontent.com/p/AF1QipO9qJYMu_YSeIyRR2QuRufSKVSCJ750vpOt-T5e=s1360-w1360-h1020-rw" alt="EPCOS Capacitors Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=EPCOS+Capacitor'"> <span>EPCOS Capacitors Series</span> </div>
+
+<div class="tile" onclick="openPopup('motorfan')"> <img src="https://lh3.googleusercontent.com/p/AF1QipOIheuIRq3ZuuDDrYBIivGDHFCIRGL4gXlZ-_ML=s1360-w1360-h1020-rw" alt="Motor Fan Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Motor+Fan'"> <span>Motor Fan Series</span> </div>
+
+<div class="tile" onclick="openPopup('impeller')"> <img src="https://lh3.googleusercontent.com/p/AF1QipM9dwSxwdEYBDIOpdEyNcjwNvFjmfVs0tfHw-IX=s1360-w1360-h1020-rw" alt="Brass Impeller Series" style="width: 160px; height: auto;" onerror="this.src='https://via.placeholder.com/120x120/ffc107/000?text=Brass+Impeller'"> <span>Brass Impeller Series</span> </div>
+
+
+
+  </div>
+</section>
+
+
+<style>
+.popup{
+display:none;
+position:fixed;
+top:0;left:0;
+width:100%;height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+.popup-box{
+background:#fff;
+padding:25px;
+width:90%;
+max-width:420px;
+border-radius:10px;
+}
+.popup-box h3{margin-top:0;color:#0b4f6c}
+.popup-box ul{padding-left:18px}
+.close{
+background:#dc3545;
+color:#fff;
+border:none;
+padding:6px 12px;
+border-radius:5px;
+cursor:pointer;
+float:right;
+}
+.tile {
+  background: #f7f9fb;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 15px;
+  text-align: center;
+  font-weight: bold;
+  cursor: pointer;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+.tile img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+.tile:hover { transform: scale(1.05); }
+
+.whatsapp-btn {
+  background-color: #25D366;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.whatsapp-btn:hover {
+  background-color: #1ebe5d;
+}
+</style>
+
+<div class="popup" id="ykb">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('ykb')">✕</button>
+    <h3>YKB Series</h3>
+    <ul>
+      <li>Bib Cock YKB</li>
+      <li>Long Body YKB</li>
+      <li>Bib Cock Crystal YKB</li>
+      <li>Bib Cock Foam Flow YKB</li>
+      <li>Bib Cock New YKB</li>
+      <li>Bib Cock Inova YKB</li>
+      <li>Bib Cock Royal YKB</li>
+      <li>Bib Cock Lite YKB</li>
+      <li>Bib Cock PTMT YKB</li>
+      <li>Angle Cock YKB</li>
+      <li>Angle Cock Royal YKB</li>
+      <li>Angle Cock Inova YKB</li>
+      <li>Angle Cock PTMT YKB</li>
+      <li>Pillar Cock YKB</li>
+      <li>Pillar Cock PTMT YKB</li>
+      <li>Water Softner YKB</li>
+      <li>Shower YKB</li>
+      <li>Jet Sprey YKB</li>
+      <li>Fancy Union 1/2 YKB</li>
+      <li>Fancy Union 3/4 YKB</li>
+      <li>Waste pipe plain ykb</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('YKB Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="mosco">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('mosco')">✕</button>
+    <h3>MOSCO Series</h3>
+    <ul>
+      <li>Bib Cock Mosco</li>
+      <li>Long Body Mosco</li>
+      <li>Foam Flow Mosco</li>
+      <li>Bib Cock T-Handle Mosco</li>
+      <li>Bib Cock Square Mosco</li>
+      <li>Bib Cock 2 in 1 Mosco</li>
+      <li>Angle Cock Mosco</li>
+      <li>Angle Cock Square Mosco</li>
+      <li>Angle Cock 2 in 1 Mosco</li>
+      <li>Swan Neck Mini Mosco</li>
+      <li>Sink Neck Mini Mosco</li>
+      <li>Waste Pipe Spring Mosco</li>
+      <li>Waste Pipe Plain Mosco</li>
+      <li>Flush Band Mosco</li>
+      <li>Waste Jali PVC Mosco</li>
+      <li>Union 3/4 Mosco</li>
+      <li>Pillar Cock Mosco</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('MOSCO Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="nal">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('nal')">✕</button>
+    <h3>NAL Series</h3>
+    <ul>
+      <li>Bib Cock Polo</li>
+      <li>Nili Nal</li>
+      <li>Laal Nal</li>
+      <li>Push Nal</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('NAL Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="tapes">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('tapes')">✕</button>
+    <h3>Tapes & Starters</h3>
+    <ul>
+      <li>Electric Tape Setgrip</li>
+      <li>Electric Tape Exal</li>
+      <li>Starter 1HP PVC</li>
+      <li>Starter 1HP Metal</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('TAPES & STARTER Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="checkvalve">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('checkvalve')">✕</button>
+    <h3>Check Valve Series</h3>
+    <ul>
+      <li>Check Valve Mini</li>
+      <li>Check Valve Medium</li>
+      <li>Check Valve 1HP (monoblock)</li>
+      <li>1"BRASS checkvalve</li>
+      <li>Ghanti Check Valve 1 Heavy</li>
+      <li>Ghanti Check Valve 1 Lite</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('CHECK VALVES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="jalis">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('jalis')">✕</button>
+    <h3>Jali Series</h3>
+    <ul>
+      <li>3 Bidding Jali</li>
+      <li>3 Bidding Hole Jali</li>
+      <li>3 Doom Jali</li>
+      <li>3 Doom Hole Jali</li>
+      <li>4 Bidding Jali</li>
+      <li>4 Bidding Hole Jali</li>
+      <li>4 Doom Jali</li>
+      <li>4 Doom Hole Jali</li>
+      <li>5 Bidding Jali</li>
+      <li>5 Bidding Hole Jali</li>
+      <li>5 Doom Jali</li>
+      <li>5 Doom Hole Jali</li>
+      <li>5 Lock Jali</li>
+      <li>Square Lock Jali</li>
+      <li>Cockroach Jali</li>
+      <li>4x4 Square Jali</li>
+      <li>5x5 Square Jali</li>
+      <li>6x6 Square Jali</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('JALI Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="waste">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('waste')">✕</button>
+    <h3>Sink & Waste Coupling Series</h3>
+    <ul>
+      <li>Waste coupling (100 gm)</li>
+      <li>Waste coupling (150 gm)</li>
+      <li>Sink jail pvc lite (100 gm)</li>
+      <li>sink jali pvc heavy (160 gm)</li>
+      <li>sink jail ss heavy</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('SINK & WASTE COUPLING Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="cp">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('cp')">✕</button>
+    <h3>CP Nipple Series</h3>
+    <ul>
+      <li>CP Nipple 1"</li>
+      <li>CP Nipple 1.5"</li>
+      <li>CP Nipple 2"</li>
+      <li>CP Nipple 2.5"</li>
+      <li>CP Nipple 3"</li>
+      <li>Hex Nipple SS</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('CP NIPPLE Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="teflon">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('teflon')">✕</button>
+    <h3>Teflon Tape Series</h3>
+    <ul>
+      <li>Teflon Lite White</li>
+      <li>Teflon Lite Yellow</li>
+      <li>Teflon Bag 100 pcs</li>
+      <li>Teflon HEAVY (160PSC)</li>
+      <li>Teflon Heavy</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('TEFLON TAPES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="bib">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('bib')">✕</button>
+    <h3>Bib Cock Series</h3>
+    <ul>
+      <li>Bib Cock MS China</li>
+      <li>Bib Cock SS GRASS</LI>
+      <li>Bib Cock SS  LONG GRASS</li
+      <li>Bib Cock BRASS Locking</li>
+      <li>Bib Cock CI Locking</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('BIB COCK Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="shower">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('shower')">✕</button>
+    <h3>Shower Series</h3>
+    <ul>
+      <li>Shower MS</li>
+      <li>Shower 4"</li>
+      <li>Shower 6"</li>
+      <li>Shower 8"</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('SHOWER Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="arm">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('arm')">✕</button>
+    <h3>Shower arm Series</h3>
+    <ul>
+      <li>shower arm 9"</li>
+      <li>shower arm 12"</li>
+      <li>shower arm 15"</li>
+      <li>shower arm 17"</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('SHOWER ARMS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="ballvalve">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('ballvalve')">✕</button>
+    <h3>Ball Valve Series</h3>
+    <ul>
+      <li>VKD 1/2" Ball Valve</li>
+      <li>VKD 3/4" Ball Valve</li>
+      <li>VKD 1" Ball Valve</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('BALL VALVE Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="health">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('health')">✕</button>
+    <h3>Health Faucet Series</h3>
+    <ul>
+      <li>Health Faucet PVC</li>
+      <li>Health Faucet MS</li>
+      <li>Health Faucet PTMT</li>
+      <li>Health Faucet Brass</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('HEALTH FAUCET Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="connectionpipe">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('connectionpipe')">✕</button>
+    <h3>Connection Pipe Series</h3>
+    <ul>
+      <li>Connection 304 12"</li>
+      <li>Connection 304 18"</li>
+      <li>Connection 304 24"</li>
+      <li>Connection 304 30"</li>
+      <li>Connection 304 36"</li>
+      <li>Connection PTMT 12"</li>
+      <li>Connection PTMT 18"</li>
+      <li>Connection PTMT 24"</li>
+      <li>Connection PTMT 30"</li>
+      <li>Connection PTMT 36"</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('CONNECTION PIPE Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="bathroom">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('bathroom')">✕</button>
+    <h3>Bathroom Accessories</h3>
+    <ul>
+      <li>Hanger 6 Point</li>
+      <li>Hanger 8 Point</li>
+      <li>Towel Rod 18" Lite</li>
+      <li>Towel Rod 24" Lite</li>
+      <li>Towel Rod 24" Heavy</li>
+      <li>Towel Rod 18" Heavy</li>
+      <li>Soap Disk single</li>
+      <li>Soap Disk 9" Double</li>
+      <li>Soap Disk with Brush holder</li>
+      <li>Jet Spray</li>
+      <li>Multi County Gun</li>
+      <li>Faucet gun ABS</li>
+      <li>Faucet gun Brass</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('BATHROOM ACCESSORIES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="watertank">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('watertank')">✕</button>
+    <h3>Water Tank Alarm Series</h3>
+    <ul>
+      <li>Water Tank Alarm</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('WATER TANK ALARMS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="pipe">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('pipe')">✕</button>
+    <h3>PIPE JOINTE Series</h3>
+    <ul>
+      <li>union 1/2" ykb</li>	
+      <li>union 3/4" ykb</li>
+      <li>union 1" ykb</li>	
+      <li>union box ykb</li>		
+      <li>fancy union 1/2" ykb</li> 	
+      <li>fancy union 3/4" ykb</li>	
+      <li>jointer 1/2" ykb</li>	
+      <li>jointer 3/4" ykb</li>	
+      <li>jointer 1" ykb</li>	
+      <li>jointer 1.25" ykb</li>	
+      <li>jointer 1/2" x 3/4" ykb</li>	
+      <li>jointer 3/4" x 1" ykb</li> 	
+      <li>jointer 1" x 1.25" ykb</li>	
+      <li>jointer 1" x 1/2"' ykb</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('PIPE JOINTS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+
+<div class="popup" id="waterheater">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('waterheater')">✕</button>
+    <h3>Water Heater Series</h3>
+    <ul>
+      <li>Water Heater Swan Neck</li><li>Water Heater Sink Neck</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('WATER HEATER Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="cpflange">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('cpflange')">✕</button>
+    <h3>CP Flange Series</h3>
+    <ul>
+      <li>CP Flange VKY</li><li>CP Flange Super Style</li>
+      <li>CP Flange Plain</li><li>CP Flange Lite</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('CP FLENGE Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="disk">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('disk')">✕</button>
+    <h3>Disk Series</h3>
+    <ul>
+      <li>Disk 25gms</li><li>Disk Lite</li><li>Disk Heavy</li><li>Disk Concealed</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('DISK Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="anglecock">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('anglecock')">✕</button>
+    <h3>Angle Cock Series</h3>
+    <ul>
+      <li>Angle Cock ms</li><li>Angle Cock SS 180gms</li>
+      <li>Angle Cock VKD Repairable</li><li><li>Angle Cock SS repairable</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('ANGLE VALVE Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="fasnet">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('fasnet')">✕</button>
+    <h3>Fasnet Series (Hose Clamp)</h3>
+    <ul>
+      <li>Fasnet 2 Pin</li><li>Fasnet 2 Pin Heavy</li><li>Fasnet 4 Pin</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('FASNET Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="hoseclamp">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('hoseclamp')">✕</button>
+   <h3>HoseClamp Series</h3>
+    <ul>
+      <li>H Clamp 1/2"</li><li>H Clamp 3/4"</li><li>H Clamp 1"</li><li>H Clamp 1.25"</li>
+      <li>H Clamp 1.5"</li><li>H Clamp 1.75"</li><li>H Clamp 2"</li><li>H Clamp 2.5"</li>
+      <li>H Clamp 3"</li><li>H Clamp 4.5"</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('HOSECLAMP Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+
+<div class="popup" id="rovalve">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('rovalve')">✕</button>
+    <h3>RO & jaar fittings series</h3>
+    <ul>
+      <li>RO Ball Valve PVC</li><li>RO Ball Valve SS</li>
+      <li>RO Nal</li>
+      <li>RO Nal Long</li>
+      <li>RO Kent Nal</li>
+      <li>Jaar Nal Lite</li>
+      <li>Jaar Nal Heavy</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('RO & JAAR FITTINGS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="wastepipe">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('wastepipe')">✕</button>
+    <h3>Waste Pipe Series</h3>
+    </ul>
+      <li>Waste pipe section</li>
+      <li>Waste pipe spring lite</li>
+      <li>Waste pipe spring medium</li>
+      <li>Waste pipe spring heavy</li>
+      <li>Waste pipe spring lite</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('WASTE PIPES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="spraygun">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('spraygun')">✕</button>
+    <h3>spray gun series</h3>
+    <ul>
+      <li>Single Flow Gun</li><li>7 Flow Gun</li><li>8 Flow Gun</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('SPRAY GUNS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="pvcballvalve">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('pvcballvalve')">✕</button>
+    <h3>PVC Ball Valve Series</h3>
+    <ul>
+      <li>1/2" Ball Valve PVC</li><li>PVC Thread 1/2" Ball Valve</li>
+      <li>3/4" Ball Valve PVC</li><li>Thread 3/4" Ball Valve PVC</li>
+      <li>1" Ball Valve PVC</li><li>Thread 1" Ball Valve PVC</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('PVC BALL VALVES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="column">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('column')">✕</button>
+    <h3>Column pipe adapter Series</h3>
+    <ul>
+      <li> Adapter 1"x1"</li>
+      <li> Adapter 1"x1.25"</li>
+      <li> Adapter 1"x1.5"</li>
+      <li> Adapter 1.25"x1.25"</li>
+      <li> Adapter 1.25"x1.5"</li>
+      <li> Adapter 1.5"x1.5"</li>
+      <li> Adapter 1.5"x2"</li>
+      <li> Adapter 2"x2"</li>
+      <li> Adapter 2"x2.5"</li>
+      <li> Adapter 2.5"x2.5"</li>
+      <li> Adapter 3"x3"</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('ADAPTER Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="wellcover">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('wellcover')">✕</button>
+    <h3>Well cover Series</h3>
+    <ul>
+      <li> well cap 3"x1" </li> 
+      <li> well cap 3"x1.25" </li>
+      <li> well cap 4"x1" </li>
+      <li> well cap 4"x1.25" </li>
+      <li> well cap 4"x1.5" </li>
+      <li> well cap 4"x2" </li>
+      <li> well cap 4"x1.5"x1.25 </li>
+      <li> well cap 5"x1" </li>
+      <li> well cap 5"x1.25" </li>
+      <li> well cap 5"x1.5" </li>
+      <li> well cap 5"x2" </li>
+      <li> well cap 5"x1.5"x1.25" </li>
+      <li> well cap 5"x2"x1.5" </li>
+      <li> well cap 6"x1" </li>
+      <li> well cap 6"x1.25" </li>
+      <li> well cap 6"x1.5" </li>
+      <li> well cap 6"x2" </li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('WELL COVERS Series')">
+  Ask for Rates
+</button>
+   </ul>
+  </div>
+</div>
+
+<div class="popup" id="seftywire">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('seftywire')">✕</button>
+    <h3>Sefty wires Series</h3>
+    <ul>
+      <li>Sefty wire 25mtr</li>
+      <li>Sefty wire 30mtr</li>
+      <li>Sefty wite 35mtr</li>
+      <li>Sefty wire 40mtr</li>
+      <li>Sefty wire 45mtr</li>
+      <li>Sefty wire 50mtr</li>
+      <li>Sefty wire 60mtr</li>
+      <li>Sefty wire 25mtr rope heavy</li>
+      <li>Sefty wire 30mtr rope heavy</li>
+      <li>sefty wire 3hp 25mtr</li>
+      <li>sefty wire 3hp 30mtr</li>
+      <li>sefty wire 5hp 25mtr</li>
+      <li>MORE SIZES ARE AVAILABLE ON SPECIAL ORDER AS PER REQUIRMENTS.</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('SEFTY WIRES Series')">
+  Ask for Rates
+</button>
+   </ul>
+  </div>
+</div>
+
+<div class="popup" id="cable">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('cable')">✕</button>
+    <h3>submersible cable Series</h3>
+    <ul>
+      <li>cable 1.5hp 25mtr (22/9)</li>
+      <li>cable 1.5hp 30mtr (22/9)</li>
+      <li>cable 1.5hp 300mtr (22/9)</li>
+      <li>cable upto 3hp 25mtr (35/10)</li>
+      <li>cable upto 3hp 30mtr (35/10)</li>
+      <li>cable upto 5hp 25mtr(55/10)</li>
+      <li>cable upto 5hp 30mtr (55/10)</li>
+      <li>MORE SIZES ARE AVAILABLE ON SPECIAL ORDER AS PER REQUIRMENTS.</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('SUBMERSIBLE CABLES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="ciflange">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('ciflange')">✕</button>
+    <h3>ci flenge and nipple Series</h3>
+    <ul>
+      <li>3" c.i flencha</li>
+      <li.3" c.i flencha lite</li>
+      <li>3" c.i flencha square</li>
+      <li>3" c.i hose nipple</li>
+      <li>2"x3" c.i hose nipple</li>
+      <li>MORE SIZES ARE AVAILABLE ON SPECIAL ORDER AS PER REQUIRMENTS.</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('CI FLENGE AND NIPPLES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="tullupump">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('tullupump')">✕</button>
+    <h3>tullu pump flenge Series</h3>
+    <ul>
+      <li>1" flencha mini tullu pump</li>
+      <li>1" flencha medium (tullu)</li>
+      <li>1" flencha medium heavy</li>
+      <li>1" flencha capcule (cut)</li>
+      <li>1" flencha monoblock</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('TULLU PUMP FLENGE Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="pvcnipple">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('pvcnipple')">✕</button>
+    <h3>PVC nipple Series</h3>
+    <ul>
+      <li>1" pvc nipple</li>
+      <li>1" pvc forcing</li> 
+      <li>3" pvc nipple </li>
+      <li>3" pvc forcing</li>
+      <li>3" pvc jointer</li>
+      <li>2" pvc telpice</li>
+      <li>2" pvc forcing</li>
+      <li>3" pvc telpice vishal</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('PVC NIPPLES Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="sectionclamp">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('sectionclamp')">✕</button>
+    <h3>Section clamp Series</h3>
+    <ul>
+      <li>2.5" clamp heavy</li>
+      <li>3" clamp heavy</li> 
+<button class="whatsapp-btn" onclick="sendWhatsApp('SECTION CLAMP Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="epcos">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('epcos')">✕</button>
+    <h3>EPCOS Capacitors Series</h3>
+    <ul>
+      <li>2.5 mfd epcos capacitor</li>
+      <li>3.15mfd epcos capacitor</li>
+      <li>4 mfd epcos capacitor</li>
+      <li>8 mfd epcos capacitor</li>
+      <li>10 mfd epcos capacitor</li>
+      <li>12.5 mfd epcos capacitor</li>
+      <li>15 mfd epcos capacitor</li>
+      <li>20 mfd epcos capacitor</li>
+      <li>22.5 mfd epcos capacitor</li>
+      <li>25 mfd epcos capacitor</li>
+      <li>30 mfd epcos capacitor</li>
+      <li>36 mfd epcos capacitor</li>
+      <li>40 mfd epcos capacitor</li>
+      <li>45 mfd epcos capacitor</li>
+      <li>50 mfd epcos capacitor</li>
+      <li>60 mfd epcos capacitor</li>
+      <li>72 mfd epcos capacitor</li>
+      <li>80-100 epcos capacitor</li>
+      <li>100-120 epcos capacitor</li>
+      <li>120-150 epcos capacitor</li>
+      <li>150-200 epcos capacitor</li>
+      <li>200-250 epcos capacitor</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('EPCOS CAPACITORS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="motorfan">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('motorfan')">✕</button>
+    <h3>Motor Fan Series</h3>
+    <ul>
+      <li>0.5hp motor fan</li>
+      <li>1hp motor fan</li>
+      <li>1hp lubi motor fan</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('MOTOR FANS Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<div class="popup" id="impeller">
+  <div class="popup-box">
+    <button class="close" onclick="closePopup('impeller')">✕</button>
+    <h3>Brass motor impeller Series</h3>
+    <ul>
+      <li>60mm impeller</li> 
+      <li>60mm thread impeller</li>
+      <li>65mm impeller</li>
+      <li>65mm thread impeller</li>
+      <li>70mm impeller</li> 
+      <li>70mm therad impeller</li>
+      <li>75mm impeller</li> 
+      <li>75mm thread impeller</li>
+<button class="whatsapp-btn" onclick="sendWhatsApp('IMPELLER Series')">
+  Ask for Rates
+</button>
+    </ul>
+  </div>
+</div>
+
+<script>
+const YOUR_PHONE = '919876543210';
+  const whatsappURL = `https://wa.me/917209739069?text=${text}`;
+  
+  window.open(whatsappURL, 'https://wa.me/917209739069');
+  document.getElementById('thankyou').style.display = 'block';
+  document.getElementById('detailsForm').style.display = 'none';
+  setTimeout(() => popup.classList.remove('show'), 2000);
+});
+</script>
+
+
+<script>
+function openPopup(id){
+document.getElementById(id).style.display="flex";
+}
+function closePopup(id){
+document.getElementById(id).style.display="none";
+}
+</script>
+
+
+<section>
+<h2>Contact Us</h2>
+<h3><strong><img src="https://lh3.googleusercontent.com/a-/ALV-UjXFP72w5kf8e_g5nAPLr1dX5zA9JkFsGy2mafCBEmDfyrjsKRuq" style="width:550px; height:auto;"></strong></h3>
+<p>Gstin:<strong>10BCSPK7652M1Z4</STRONG></P>
+<p>📍 Raja Market, Patna – 800001</p>
+<p>📞 7209739069 / 9801702050</p>
+<p>📧 subhenterprises05@gmail.com</p>
+<p>🕘 Monday – Saturday: 10:00 AM to 7:00 PM</p>
+<button class="contact-btn" onclick="openContactPopup()">
+  Contact Us
+</button>
+</section>
+
+<section class="map">
+<h2>Our Location</h2>
+<iframe src="https://www.google.com/maps?q=Raja+Market+Patna&output=embed"></iframe>
+</section>
+
+<div class="fixed">
+<a class="call" href="tel:7209739069">📞 Call Now</a>
+<a class="wapp" href="https://wa.me/917209739069">💬 WhatsApp</a>
+</div>
+
+<script>
+function sendWhatsApp(seriesName) {
+  var phone = "917209739069"; // your WhatsApp number
+  var message = 
+    "Hello, I am visiting your website.%0A" +
+    "Please send me rates for *" + seriesName + "*.%0A" +
+    "Sent from your website.";
+
+  var url = "https://wa.me/" + phone + "?text=" + message;
+  window.open(url, "_blank");
+}
+</script>
+<div id="contactPopup" class="popup-overlay">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closeContactPopup()">×</span>
+
+    <h3>Contact Us</h3>
+
+    <input type="text" id="name" placeholder="Enter your name" required>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+    <textarea id="message" placeholder="What do you want to ask?" required></textarea>
+
+    <button onclick="sendToWhatsApp()">Send</button>
+  </div>
+</div>
+<script>
+function openContactPopup() {
+  document.getElementById("contactPopup").style.display = "flex";
+}
+
+function closeContactPopup() {
+  document.getElementById("contactPopup").style.display = "none";
+}
+
+function sendToWhatsApp() {
+  var name = document.getElementById("name").value;
+  var phone = document.getElementById("phone").value;
+  var message = document.getElementById("message").value;
+
+  if(name === "" || phone === "" || message === ""){
+    alert("Please fill all details");
+    return;
+  }
+
+  var whatsappNumber = "917209739069";
+
+  var text =
+    "Hello, I am contacting from your website.%0A%0A" +
+    "Name: " + name + "%0A" +
+    "Phone: " + phone + "%0A" +
+    "Message: " + message;
+
+  var url = "https://wa.me/" + whatsappNumber + "?text=" + text;
+  window.open(url, "_blank");
+
+  closeContactPopup();
+}
+</script>
+</body>
+</html>
